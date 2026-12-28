@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BAG!T — Two Moods. One Bag.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF7F2;--ink:#18181B;--card:#fff;--blue:#2563EB;--pink:#F472B6;--green:#1F4D36;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#18181B;--ink:#FAF7F2;--card:#27272A}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18181B;--ink:#FAF7F2;--card:#27272A}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+h1,h2,h3,.logo{font-family:'Lilita One','Arial Rounded MT Bold',sans-serif;font-weight:400;line-height:1}
+h2{font-size:2.2rem;margin-bottom:16px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:2px solid var(--ink);background:var(--card);border-radius:99px;padding:10px 18px;font-weight:700;display:inline-block}
+.solid{background:var(--ink);color:var(--bg)}
+.bar{background:var(--green);color:#FAF7F2;text-align:center;font-size:.75rem;font-weight:700;padding:8px 12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;padding:10px 16px}
+.logo{font-size:2rem;color:var(--blue)}
+nav{grid-row:2;grid-column:1/-1;display:flex;justify-content:center;gap:20px;font-size:.9rem;font-weight:500}
+header button{padding:6px 14px}
+section,footer{padding:48px 16px;max-width:1040px;margin:auto}
+.hero{padding:0}.hero img,.macro{width:100%;display:block}.macro{object-fit:cover;border:0}
+.intro{text-align:center;padding-top:24px}
+h1{font-size:clamp(3rem,13vw,6rem);margin-bottom:12px}
+h1:after{content:" ✦";color:var(--pink);font-size:.45em;vertical-align:top}
+.intro p{max-width:34em;margin:0 auto 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.stage{background:var(--blue);border-radius:28px;padding:16px;text-align:center;align-self:start}
+.stage svg{width:100%;max-width:380px;display:block;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.sw{width:44px;height:44px;padding:0}
+[aria-pressed=true]{outline:3px solid var(--blue);outline-offset:2px}
+.ed{display:block;width:100%;text-align:left;border-radius:18px;margin-bottom:10px}
+.ed small{display:block;font-weight:400}
+input{width:100%;padding:12px 18px;border-radius:99px;border:2px solid var(--ink);background:var(--card)}
+details{border-block:2px solid var(--ink);padding:12px 0;margin-top:16px}
+summary{font-weight:700;cursor:pointer}
+.tile{border-radius:24px;padding:20px;background:var(--green);color:#FAF7F2}
+.tile:nth-child(2){background:var(--pink);color:#18181B}
+.tile:nth-child(3){background:var(--blue);color:#fff}
+.tile:nth-child(4){background:var(--card);color:var(--ink)}
+.tile h3{font-size:1.4rem;margin-bottom:6px}
+.macro{height:100px;border:2px dashed;border-radius:14px;display:grid;place-items:center;font-size:.8rem;margin-bottom:12px;text-align:center}
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.swipe figure{flex:0 0 75%;max-width:280px;scroll-snap-align:start}
+.swipe div{border-radius:24px;padding:20px}
+.swipe svg{width:100%}
+aside{position:fixed;top:0;bottom:0;right:0;width:min(100%,380px);background:var(--bg);z-index:20;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;box-shadow:-8px 0 30px #0006;transform:translateX(110%);visibility:hidden;transition:.25s}
+aside.open{transform:none;visibility:visible}
+.item{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid;padding:12px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+header{grid-template-columns:auto 1fr auto;gap:12px}.logo{justify-self:start}
+header nav{display:none;grid-row:2;grid-column:1/-1;flex-direction:column;gap:10px;padding:8px 0}header nav.open{display:flex}
+header button{border:0;background:none}
+.hero{position:relative;max-width:640px}.hero img{aspect-ratio:1;object-fit:cover}
+.hero a{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;border:0;background:var(--green);color:#fff;border-radius:14px;padding:12px 28px}
+#featured{padding-block:24px}#featured h2{font-size:1.6rem}
+#cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory}
+#cards button{flex:0 0 46%;max-width:220px;scroll-snap-align:start;border:0;border-radius:0;background:none;padding:0 0 8px;text-align:left;font-weight:500;font-size:.85rem}
+#cards svg{width:100%;aspect-ratio:1;display:block;margin-bottom:8px}
+#cards img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:8px}
+.chat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 20px;font-weight:700}
+footer{padding-bottom:96px}
+/* calm palette: neutrals plus one green accent */
+.bar,.hero a{background:#1F4D36;color:#fff}
+.logo,h1+p[style]{color:var(--ink)!important}
+h1:after{content:none}
+.stage{background:var(--card)}.stage p[style]{color:var(--ink)!important}
+[aria-pressed=true]{outline-color:#1F4D36}
+.tile,.tile:nth-child(n){background:var(--card);color:var(--ink)}
+#look figure>div{background:var(--card)!important}
+.sw[hidden]{display:none}
+.hero img{aspect-ratio:auto}
+#front{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg);color:var(--ink)}
+#front .fbar{text-align:center;font-size:13px;padding:9px;border-bottom:1px solid #8884}
+#front .fnav{display:flex;justify-content:space-between;align-items:center;padding:14px 5%}#front .fnav b{font:700 28px sans-serif;color:#d81b68}
+#front #ftheme{border:1px solid currentColor;background:none;color:inherit;border-radius:30px;padding:6px 14px;font-size:13px}
+#front .fh{position:relative;display:grid;grid-template-columns:1fr 1fr;height:760px}
+#front .fhalf{position:relative;overflow:hidden;background:#948a89}#front .fhalf img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:fa 10s infinite}
+#front .fhalf .b{animation-delay:-5s}@keyframes fa{0%,42%{opacity:1;scale:1}50%,92%{opacity:0;scale:1.04}100%{opacity:1;scale:1}}
+#front .three img{animation-name:ft}#front .three .b{animation-delay:-6.667s}#front .three .c{animation-delay:-3.333s}@keyframes ft{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+#front .fw{position:absolute;inset:auto 0 0;padding:120px 20px 46px;text-align:center;color:#fff;background:linear-gradient(transparent,#1c1418cc)}
+#front .fw h1{font-size:46px;font-weight:500;margin:0;color:#fff}#front .fw p{margin:4px 0 20px}
+#front .fw button{border:1px solid #fff;border-radius:0;background:none;color:#fff;padding:12px 28px}
+@media(max-width:800px){#front .fh{grid-template-columns:1fr;height:auto}#front .fhalf{aspect-ratio:3/4}#front .fw h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){#front .fhalf img{animation:none}#front .fhalf .b,#front .fhalf .c{opacity:0}}
+#models{max-width:none;padding:16px 0 0;overflow:hidden}
+#track{display:flex;width:max-content;animation:run 30s linear infinite}#track:hover{animation-play-state:paused}
+#track figure{margin:0 14px 0 0;width:min(62vw,300px);aspect-ratio:3/4;border-radius:20px;overflow:hidden}
+#track img{width:100%;height:100%;object-fit:cover;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+#track figure:nth-child(even) img{animation-delay:-2s}
+@keyframes run{to{transform:translateX(-50%)}}@keyframes sway{0%,100%{transform:scale(1.04) rotate(-1deg)}50%{transform:scale(1.09) rotate(1deg) translateY(-4px)}}
+#front .fhalf img{animation-timing-function:ease-in-out}#front .fw>*{animation:rise .9s both}#front .fw p{animation-delay:.2s}#front .fw button{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.js main section:not(.hero):not(#models){opacity:0;translate:0 36px;transition:opacity .7s,translate .7s}.js main section.in{opacity:1!important;translate:0 0!important}
+@media(prefers-reduced-motion:reduce){#track,#track img,#front .fw>*{animation:none}#models{overflow-x:auto}.js main section{opacity:1!important;translate:none!important}}
+</style></head><body>
+<div class="bar">BAG!T BASICS • FREE DELIVERY IN IBADAN &amp; LAGOS ON ORDERS OVER ₦45,000</div>
+<header><button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+<a class="logo" href="#top">BAG!T</a><span><button id="theme" aria-label="Switch light or dark mode">☾</button><button id="cartBtn">🛍 <b id="count">0</b></button></span>
+<nav><a href="#shop">Shop</a><a href="#story">Our Story</a></nav></header>
+
+<main id="top">
+<section class="hero"><img src="images/img0.jpg" alt="Pink and blue reversible BAG!T tote shown from both sides"><a href="#shop">Shop Now</a></section>
+<section id="models" aria-label="Models carrying BAG!T totes"><div id="track"></div></section>
+<section id="featured"><h2>BAG!T Basics</h2><div id="cards"></div></section>
+<section class="intro"><h1>Two Moods.<br>One Bag.</h1>
+
+<p>Heavyweight reversible canvas totes with cut-and-sew appliqué. Fits a 16" laptop.</p>
+<div class="row" style="justify-content:center"><a class="btn solid" href="#shop">Shop Basics</a></div></section>
+
+<section id="shop"><h2>The Reversible Slouchy Tote</h2><div class="grid">
+<div class="stage"><div id="preview"></div><p style="color:#fff;font-weight:700;margin-bottom:8px">Comes with short and long straps</p><button id="flip">Flip to Side B</button></div>
+<div><b id="cwName"></b><div class="row" id="sws"></div>
+<h3 style="margin:8px 0">Minimal</h3>
+<button class="ed" data-ed="2" aria-pressed="false">Plain · ₦20,000<small>No appliqué.</small></button>
+<button class="ed" data-ed="3" aria-pressed="false">Minimal Monogram · ₦25,000<small>A small logo: embroidery or label.</small></button>
+<h3 style="margin:8px 0">Bold</h3>
+<button class="ed" data-ed="0" aria-pressed="true">Standard Reversible · ₦25,000<small>BAG!T on both sides. Ready to ship.</small></button>
+<div id="custom" hidden><label for="name">Your name (up to 7 characters)</label><input id="name" maxlength="7" placeholder="Name"><small>Hand-cut &amp; stitched to order • Ships in 5–7 working days</small></div>
+<button id="gift" aria-pressed="false" style="width:100%;margin-top:14px">🎁 Send as a gift</button><div id="giftBox" hidden><input id="to" maxlength="40" placeholder="Recipient’s name" aria-label="Recipient’s name" style="margin-top:10px"><input id="note" maxlength="120" placeholder="Gift message (optional)" aria-label="Gift message" style="margin-top:8px"><small>The thank-you letter is addressed to them.</small></div><button class="solid" id="add" style="width:100%;margin-top:14px"></button><p id="msg" role="status"></p>
+<details><summary>Size &amp; fit specs</summary><p>46cm W × 38cm H × 15cm D<br>Both strap lengths on every tote:<br>Short straps, about 15cm drop (sample size)<br>Long detachable crossbody strap, adjustable to sit at the hip (up to about 140cm, sample size)<br>Fits a 16" laptop<br>Magnetic snap closure</p></details></div></div></section>
+
+<section><h2>What’s inside the package</h2><div class="grid">
+<div class="tile"><h3>Your tote</h3>Reversible heavyweight canvas.</div>
+<div class="tile"><h3>Crossbody strap</h3>Detachable and adjustable, so it can sit at your hip.</div>
+<div class="tile"><h3>Care card</h3>Spot-clean and cold-wash tips to protect the stitched appliqué.</div>
+<div class="tile"><h3>A letter for you</h3>A thank-you note addressed to you by name.</div></div></section>
+
+<section><h2>Details</h2><div class="grid">
+<div class="tile"><img class="macro" src="images/img1.jpg" alt="Stitched appliqué close-up"><h3>Cut-and-sew appliqué</h3>Letters cut and stitched on, not printed.</div>
+<div class="tile"><img class="macro" src="images/img2.jpg" alt="Yellow side of the tote"><h3>2-in-1 reversible</h3>Wear either side out.</div>
+<div class="tile"><img class="macro" src="images/img3.jpg" alt="Magnetic snap close-up"><h3>Magnetic snap</h3>Closes quickly, keeps things in.</div>
+<div class="tile"><h3>16" laptop ready</h3>Room for books too.</div></div></section>
+
+<section><h2>Drop 2 · Coming soon</h2><div id="soon" style="display:flex;gap:10px;overflow-x:auto"></div></section>
+<section><h2>Ways to wear it</h2><div class="swipe" id="look"></div></section>
+
+<section id="story"><h2>Our story</h2><p>BAG!T is a Nigerian streetwear and everyday carry brand.</p><div id="storyPics" style="display:flex;gap:10px;overflow-x:auto"></div></section>
+</main>
+
+<footer><h2>Join the BAG!T Club for early access</h2>
+<form id="news"><input type="email" required placeholder="Your email" aria-label="Email"><button class="solid" style="margin-top:8px">Join the club</button><p id="joined" role="status"></p></form>
+<div class="row"><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><a class="btn" style="background:var(--green);color:#fff" href="https://wa.me/?text=Hi%20BAG!T%2C%20I%27d%20like%20to%20order%20a%20tote" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+<p>Pay with: <b>Paystack · Visa · Mastercard · Verve</b></p></footer>
+
+<a class="chat" href="https://wa.me/?text=Hi%20BAG!T" target="_blank" rel="noopener">💬 Chat</a>
+<aside id="cart" aria-label="Cart"><button id="close">Close</button><h2 style="margin-top:16px">Your cart</h2><div id="items"></div><p id="total"></p><button class="solid" id="pay" style="width:100%;margin-top:12px">Checkout</button><p id="payMsg" role="status"></p></aside>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=[['Forest Green & Navy','#1F4D36','#1B2A4A'],['Olive & Matte Black','#6B7036','#232326'],['Black & Striped','#18181B','url(#s)'],['Brown & Yellow','#6B4226','#F4C430'],['Pink & Blue','#F472B6','#2563EB'],['Black & Cream','#18181B','#EFE6CF'],['Pink & Yellow','#F472B6','#F4C430']];
+const P={4:['images/img4.jpg','images/img5.jpg'],3:['images/img6.jpg','images/img7.jpg'],5:['images/img8.jpg','images/img9.jpg'],2:['images/img10.jpg','images/img11.jpg'],6:['images/img12.jpg','images/img13.jpg']};
+let cw=5,side=0,ed=0,cart=[];
+const price=()=>[25000,28000,20000,25000][ed];
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function bag(i,s,text){
+ const [n,a,b]=C[i],body=s?b:a,trim=s?a:b,light=s&&[3,5,6].includes(i);
+ const t=esc(text),len=[...text].length;
+ return `<svg viewBox="0 0 300 320" role="img" aria-label="${n} tote reading ${t}"><defs><pattern id="s" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#FAF7F2"/><rect width="9" height="20" fill="#18181B"/></pattern></defs>
+<path d="M62 115C40 -30 260 -30 238 115" fill="none" stroke="${trim}" stroke-width="9"/>
+<path d="M100 120C95 45 205 45 200 120" fill="none" stroke="${trim}" stroke-width="18"/>
+<path d="M38 105Q150 135 262 105Q290 220 270 295Q150 320 30 295Q10 220 38 105Z" fill="${body}" stroke="#18181B" stroke-width="3"/>
+<text x="150" y="232" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="${len>5?48:62}" ${len>3?'textLength="200" lengthAdjust="spacingAndGlyphs"':''} fill="${light?'#18181B':'#FAF7F2'}" stroke="${light?'#FAF7F2':'#18181B'}" stroke-width="8" paint-order="stroke">${t}</text></svg>`}
+function draw(){
+ const name=$('name').value.toUpperCase();
+ $('preview').innerHTML=ed>1?bag(cw,side,'').replace('</svg>',ed==3&&!side?'<rect x="128" y="205" width="44" height="28" rx="4" fill="#FAF7F2" stroke="#18181B"/><text x="150" y="225" text-anchor="middle" font-size="18" font-weight="700" fill="#18181B">B!</text></svg>':'</svg>'):P[cw]&&(!ed||side)?`<img src="${P[cw][side]}" alt="${C[cw][0]} tote, side ${side?'B':'A'}" style="width:100%;max-width:380px;border-radius:18px;display:block;margin:0 auto 10px">`:bag(cw,side,ed&&!side?name||'FADÉ!':'BAG!T');
+ $('flip').textContent='Flip to Side '+(side?'A':'B');
+ $('cwName').textContent=C[cw][0]+' · Side '+(side?'B':'A');
+ $('add').textContent='Add to cart · ₦'+price().toLocaleString('en-NG');
+ $('custom').hidden=ed!=1;
+ document.querySelectorAll('.sw').forEach((e,i)=>e.setAttribute('aria-pressed',i==cw));
+ document.querySelectorAll('.ed').forEach((e,i)=>e.setAttribute('aria-pressed',e.dataset.ed==ed));
+}
+const S={"bcA": "images/img14.jpg", "bcB": "", "ngA": "images/img15.jpg", "ngB": "images/img16.jpg", "embA": "images/img17.jpg", "embB": "images/img18.jpg", "lbA": "images/img19.jpg", "lbB": "images/img20.jpg", "lcA": "images/img21.jpg", "lcB": "images/img22.jpg", "rbA": "images/img23.jpg", "rbB": "images/img24.jpg", "s1": "images/img25.jpg", "s2": "images/img26.jpg", "s3": "images/img27.jpg"};
+C.push(['Navy & Grey','#1B2A4A','#B9B4AE'],['Leopard & Black','#C68B4A','#18181B'],['Leopard & Cream','#C68B4A','#EFE6CF'],['Red & Black','#C8102E','#18181B']);
+Object.assign(P,{5:[S.bcA,S.bcB],7:[S.ngA,S.ngB],8:[S.lbA,S.lbB],9:[S.lcA,S.lcB],10:[S.rbA,S.rbB]});
+C.forEach(([n,a,b],i)=>{const e=document.createElement('button');e.className='sw';e.setAttribute('aria-label',n);e.style.background=`linear-gradient(135deg,${a} 50%,${i==2?'#bbb':b} 50%)`;e.onclick=()=>{cw=i;draw()};e.hidden=i<2||i==6||i==8||i==9;$('sws').append(e)});
+document.querySelectorAll('.ed').forEach(e=>e.onclick=()=>{ed=+e.dataset.ed;side=0;draw()});
+document.querySelectorAll('[data-custom]').forEach(e=>e.addEventListener('click',()=>{ed=1;side=0;draw()}));
+function setGift(o){$('giftBox').hidden=!o;$('gift').setAttribute('aria-pressed',o)}
+$('gift').onclick=()=>setGift($('giftBox').hidden);
+$('flip').onclick=()=>{side^=1;draw()};
+$('name').oninput=()=>{side=0;$('msg').textContent='';draw()};
+function show(o){$('cart').classList.toggle('open',o)}
+function cartDraw(){
+ const sum=cart.reduce((t,x)=>t+x.p,0);
+ $('count').textContent=cart.length;
+ $('items').innerHTML=cart.map((x,i)=>`<div class="item"><span>${x.n}<br><b>₦${x.p.toLocaleString()}</b></span><button data-i="${i}">Remove</button></div>`).join('')||'<p>Your cart is empty. Pick a colourway to start.</p>';
+ $('total').textContent=cart.length?`Subtotal: ₦${sum.toLocaleString()}. ${sum>45000?'Free delivery in Ibadan & Lagos.':'Orders over ₦45,000 get free delivery in Ibadan & Lagos.'}`:'';
+ $('pay').hidden=!cart.length;$('payMsg').textContent='';
+}
+$('items').onclick=e=>{if(e.target.dataset.i){cart.splice(+e.target.dataset.i,1);cartDraw()}};
+$('add').onclick=()=>{const name=$('name').value.trim().toUpperCase();
+ if(ed==1&&!name){$('msg').textContent='Type the name to stitch on your custom tote.';return}
+ const g=!$('giftBox').hidden,to=$('to').value.trim(),note=$('note').value.trim();
+ if(g&&!to){$('msg').textContent='Add the recipient’s name for your gift.';return}
+ $('msg').textContent='';
+ cart.push({n:C[cw][0]+[' · Standard',' · Custom “'+esc(name)+'”',' · Plain',' · Minimal Monogram'][ed],p:price()});if(g){cart[cart.length-1].n+='<br>🎁 Gift for '+esc(to)+(note?': “'+esc(note)+'”':'');$('to').value=$('note').value='';setGift(false)}cartDraw();show(true)};
+$('cartBtn').onclick=()=>show(true);$('close').onclick=()=>show(false);
+addEventListener('keydown',e=>{if(e.key=='Escape')show(false)});
+$('pay').onclick=()=>$('payMsg').textContent='This is a prototype, so no payment is taken.';
+$('news').onsubmit=e=>{e.preventDefault();$('joined').textContent='Prototype only: your email was not saved.'};
+$('look').innerHTML=[['To class','Laptop and books with a simple campus fit.','#FAF7F2',2],['To a shoot','Spare clothes, shoes and makeup.','#F472B6',3],['Making a statement','A bright colorway with the bold logo.','#2563EB',4],['On the move','Day trips and weekend extras.','#FAF7F2',5]].map(([t,d,bg,i])=>`<figure><div style="background:${bg}">${bag(i,0,'')}${bag(i,0,'BAG!T')}</div><figcaption><b>${t}</b><br>${d}<br></figcaption></figure>`).join('');
+Object.assign(P,{5:[S.bcA,S.bcB],7:[S.ngA,S.ngB],8:[S.lbA,S.lbB],9:[S.lcA,S.lcB],10:[S.rbA,S.rbB]});
+const X={"ppb": "images/img28.jpg", "pbc": "images/img29.jpg", "mbc": "images/img30.jpg", "mng": "images/img31.jpg", "lb": "images/img32.jpg"};
+const baseDraw=draw;
+draw=function(){baseDraw();
+ const show=(src,t)=>$('preview').innerHTML=`<img src="${src}" alt="${t}" style="width:100%;border-radius:16px;display:block"><p style="margin:6px 0"><small>${t}</small></p>`;
+ const two=ed==2?{4:[X.ppb,'Plain · Pink & Blue'],5:[X.pbc,'Plain · Black & Cream']}:ed==3?{4:null,5:[X.mbc,'Small label · Black & Cream'],7:[X.mng,'Embroidery · Navy & Grey']}:null;
+ if(ed==3&&cw==4)show(N.pm[side],'Woven patch · Pink & Blue');
+ else if(two){const [src,t]=two[cw]||(ed==2?[X.pbc,'Plain sample shown in Black & Cream']:[X.mng,'Embroidery sample shown in Navy & Grey']);show(src,t)}
+ else show(P[cw][side],C[cw][0]+' · side '+(side?'B':'A'));
+};
+const N={"st": ["images/img33.jpg", "images/img34.jpg"], "bc": ["images/img35.jpg", "images/img36.jpg"], "by": ["images/img37.jpg", "images/img38.jpg"], "pb": ["images/img39.jpg", "images/img40.jpg"], "pm": ["images/img41.jpg", "images/img42.jpg"]};
+Object.assign(P,{2:N.st,3:N.by,4:N.pb,5:N.bc});
+cartDraw();draw();
+$('look').querySelectorAll('figure>div').forEach((d,k)=>{const p=P[[5,3,4,7][k]];d.innerHTML=p.map(x=>`<img src="${x}" alt="" style="width:50%;aspect-ratio:1;object-fit:contain">`).join('')});
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+$('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+[['s1','Pink & Leopard'],['s2','Zebra & Black'],['s3','Snakeskin & Pink']].forEach(([k,t])=>$('soon').insertAdjacentHTML('beforeend',`<figure style="flex:0 0 46%;max-width:220px"><img src="${S[k]}" alt="${t}" style="width:100%;border-radius:12px"><figcaption>${t}</figcaption></figure>`));
+$('menu').onclick=()=>{const o=document.querySelector('header nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+document.querySelector('header nav').onclick=()=>{document.querySelector('header nav').classList.remove('open');$('menu').setAttribute('aria-expanded',false)};
+[5,7,10,4,3,2].forEach(i=>{const e=document.createElement('button');e.innerHTML=`${P[i]?`<img src="${P[i][0]}" alt="">`:bag(i,0,'BAG!T')}${C[i][0]} Tote<br><b>₦25,000</b>`;e.onclick=()=>{cw=i;ed=0;side=0;draw();$('shop').scrollIntoView()};$('cards').append(e)});
+$('soon').insertAdjacentHTML('afterbegin',`<figure style="flex:0 0 62%;max-width:260px;margin:0"><img src="${S.lbA}" alt="Leopard and Black BAG!T tote" style="width:100%;display:block"><figcaption><b>Leopard &amp; Black</b><br>Exclusive. Drop 2 teaser.</figcaption></figure>`);
+$('soon').children[0].insertAdjacentHTML('afterend',`<figure style="flex:0 0 62%;max-width:260px;margin:0"><img src="${S.lcA}" alt="Leopard and Cream BAG!T tote" style="width:100%;display:block"><figcaption><b>Leopard &amp; Cream</b><br>Exclusive. Drop 2 teaser.</figcaption></figure>`);
+$('soon').querySelector('img[alt="Leopard and Black BAG!T tote"]').src=X.lb;
+[[X.ppb,'Two moods'],[X.mng,'Keep it minimal'],[X.mbc,'One bag, your way']].forEach(([src,t])=>$('storyPics').insertAdjacentHTML('beforeend',`<figure style="flex:0 0 70%;max-width:300px;margin:0"><img src="${src}" alt="BAG!T tote" style="width:100%;display:block;border-radius:14px"><figcaption>${t}</figcaption></figure>`));
+document.body.insertAdjacentHTML('beforeend',`<div id="front"><div class="fbar">BAG!T is coming in 2027</div><div class="fnav"><b>BAG!T</b><button id="ftheme">☾</button></div><div class="fh"><div class="fhalf three"><img src="images/img43.jpg" alt="BAG!T model"><img class="b" src="images/img44.jpg" alt="BAG!T model"><img class="c" src="images/img45.jpg" alt="Male model with BAG!T bags"></div><div class="fhalf"><img src="images/img46.jpg" alt="BAG!T model"><img class="b" src="images/img47.jpg" alt="BAG!T model"></div><div class="fw"><h1>Two Moods. One Bag.</h1><p>Big, roomy, reversible totes</p><button id="enter">Shop now</button></div></div></div>`);
+document.body.style.overflow='hidden';
+$('enter').onclick=()=>{$('front').remove();document.body.style.overflow='';scrollTo(0,0)};
+$('ftheme').onclick=()=>$('theme').onclick();
+const shots=[...document.querySelectorAll('.fhalf img')].map(i=>i.src);
+[...shots,...shots].forEach((src,i)=>{const f=document.createElement('figure'),g=new Image();g.src=src;g.alt=i<shots.length?'Model carrying BAG!T totes':'';f.append(g);$('track').append(f)});
+document.documentElement.classList.add('js');
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{rootMargin:'0px 0px -40px'});
+document.querySelectorAll('main section').forEach(e=>seen.observe(e));
+const isDark=()=>root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches,moon=()=>$('theme').textContent=isDark()?'☀':'☾',flipTheme=$('theme').onclick;
+$('theme').onclick=()=>{flipTheme();moon();const f=$('ftheme');if(f)f.textContent=$('theme').textContent};
+moon();$('ftheme').textContent=$('theme').textContent;$('ftheme').setAttribute('aria-label','Switch light or dark mode');
+</script></body></html>
