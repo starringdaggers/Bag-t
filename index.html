@@ -76,29 +76,46 @@ h1:after{content:none}
 #look figure>div{background:var(--card)!important}
 .sw[hidden]{display:none}
 .hero img{aspect-ratio:auto}
-#front{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg);color:var(--ink)}
-#front .fbar{text-align:center;font-size:13px;padding:9px;border-bottom:1px solid #8884}
-#front .fnav{display:flex;justify-content:space-between;align-items:center;padding:14px 5%}#front .fnav b{font:700 28px sans-serif;color:#d81b68}
-#front #ftheme{border:1px solid currentColor;background:none;color:inherit;border-radius:30px;padding:6px 14px;font-size:13px}
-#front .fh{position:relative;display:grid;grid-template-columns:1fr 1fr;height:760px}
-#front .fhalf{position:relative;overflow:hidden;background:#948a89}#front .fhalf img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:fa 10s infinite}
-#front .fhalf .b{animation-delay:-5s}@keyframes fa{0%,42%{opacity:1;scale:1}50%,92%{opacity:0;scale:1.04}100%{opacity:1;scale:1}}
-#front .three img{animation-name:ft}#front .three .b{animation-delay:-6.667s}#front .three .c{animation-delay:-3.333s}@keyframes ft{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
-#front .fw{position:absolute;inset:auto 0 0;padding:120px 20px 46px;text-align:center;color:#fff;background:linear-gradient(transparent,#1c1418cc)}
-#front .fw h1{font-size:46px;font-weight:500;margin:0;color:#fff}#front .fw p{margin:4px 0 20px}
-#front .fw button{border:1px solid #fff;border-radius:0;background:none;color:#fff;padding:12px 28px}
-@media(max-width:800px){#front .fh{grid-template-columns:1fr;height:auto}#front .fhalf{aspect-ratio:3/4}#front .fw h1{font-size:28px}}
-@media(prefers-reduced-motion:reduce){#front .fhalf img{animation:none}#front .fhalf .b,#front .fhalf .c{opacity:0}}
 #models{max-width:none;padding:16px 0 0;overflow:hidden}
 #track{display:flex;width:max-content;animation:run 30s linear infinite}#track:hover{animation-play-state:paused}
 #track figure{margin:0 14px 0 0;width:min(62vw,300px);aspect-ratio:3/4;border-radius:20px;overflow:hidden}
 #track img{width:100%;height:100%;object-fit:cover;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
 #track figure:nth-child(even) img{animation-delay:-2s}
 @keyframes run{to{transform:translateX(-50%)}}@keyframes sway{0%,100%{transform:scale(1.04) rotate(-1deg)}50%{transform:scale(1.09) rotate(1deg) translateY(-4px)}}
-#front .fhalf img{animation-timing-function:ease-in-out}#front .fw>*{animation:rise .9s both}#front .fw p{animation-delay:.2s}#front .fw button{animation-delay:.4s}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 .js main section:not(.hero):not(#models){opacity:0;translate:0 36px;transition:opacity .7s,translate .7s}.js main section.in{opacity:1!important;translate:0 0!important}
 @media(prefers-reduced-motion:reduce){#track,#track img,#front .fw>*{animation:none}#models{overflow-x:auto}.js main section{opacity:1!important;translate:none!important}}
+#front{position:fixed;inset:0;z-index:100;overflow:hidden auto;background:var(--bg);color:var(--ink);--nav:64px}
+#front .fbar{text-align:center;font-size:13px;padding:9px;border-bottom:1px solid #8884}
+#front .fnav{position:sticky;top:0;z-index:9;height:var(--nav);box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:0 5%;background:var(--bg)}
+#front .fnav b{font:400 32px 'Lilita One',sans-serif;color:#d81b68}
+#front button{font:700 14px 'DM Sans',sans-serif;border:2px solid currentColor;background:none;color:inherit;border-radius:99px;padding:9px 18px;cursor:pointer}
+#front section{position:relative;max-width:none;margin:0;padding:0}#front figure{margin:0}
+#front h1,#front h2{font-family:'Lilita One',sans-serif;font-weight:400;line-height:.95;margin:0;font-size:clamp(40px,7vw,96px);color:inherit}
+#front .pin{position:sticky;top:var(--nav);height:calc(100dvh - var(--nav));overflow:hidden}
+#front img{display:block;width:100%;height:100%;object-fit:cover}
+#front #s-hero{height:230vh}
+#front .under{position:absolute;inset:0;background:#d81b68;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px;text-align:center}
+#front .under img{width:min(100%,760px);height:auto;max-height:60%;border-radius:28px;transform:scale(calc(.7 + var(--p,0)*.3)) rotate(calc((1 - var(--p,0))*-5deg))}
+#front .door{position:absolute;top:0;bottom:0;width:50.2%}#front .door img{object-position:50% 0;transform:scale(calc(1 + var(--p,0)*.3))}
+#front .l{left:0;transform:translateX(calc(min(1,var(--p,0)*1.5)*-101%))}#front .r{right:0;transform:translateX(calc(min(1,var(--p,0)*1.5)*101%))}
+#front .title{position:absolute;inset:auto 0 0;padding:120px 16px 24px;text-align:center;color:#fff;background:linear-gradient(transparent,#1c1418dd);opacity:calc(1 - var(--p,0)*4);translate:0 calc(var(--p,0)*-30vh)}
+#front .title h1{font-size:clamp(56px,11vw,150px)}
+#front #s-flip{height:500vh}#front #s-flip .pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#d81b68;color:#fff;transition:background .4s}
+#front .stack{position:relative;width:min(88vw,62vh);aspect-ratio:1;border-radius:32px;overflow:hidden}#front .stack img{position:absolute;inset:0}
+#front .stack img+img{clip-path:inset(0 0 0 calc(100% - clamp(0,var(--p,0)*5 - var(--i),1)*100%))}
+#front #s-look{height:350vh}#front #s-look .pin{display:flex;flex-direction:column;justify-content:center;gap:4vh}#front #s-look h2{padding:0 5vw}
+#front .reel{display:flex;gap:3vw;width:max-content;padding:0 5vw;transform:translateX(calc(var(--p,0)*(100vw - 100%)))}#front .reel img{height:64vh;width:auto;aspect-ratio:2/3;border-radius:24px}
+#front .reel img:nth-child(even){translate:0 3vh;border-radius:999px 999px 24px 24px}
+#front #s-wall{padding:12vh 0;overflow:hidden}#front #s-wall h2{text-align:center;margin-bottom:6vh}
+#front .belt{display:flex;gap:16px;width:max-content;margin-bottom:16px;transform:translateX(calc(var(--p,0)*-20%))}#front .belt+.belt{transform:translateX(calc(-20% + var(--p,0)*20%))}
+#front .belt img{width:min(58vw,300px);height:auto;aspect-ratio:1;border-radius:20px}
+#front #s-close{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;align-items:center;padding:8vh 5% 14vh}
+#front figure{overflow:hidden;border-radius:24px;text-align:center;font-weight:700}#front figure img{height:auto;aspect-ratio:4/3;transform:scale(calc(1 + var(--p,0)*.25))}#front figcaption{position:relative;background:var(--card);padding:12px}
+#front #s-end{min-height:calc(100dvh - var(--nav));background:#2563EB;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;overflow:hidden}
+#front #s-end h2{font-size:clamp(90px,27vw,380px);transform:scale(calc(.5 + var(--p,0)))}
+#front #s-end button{background:#fff;border-color:#fff;color:#2563EB;font-size:18px;padding:16px 38px}
+@media(prefers-reduced-motion:reduce){#front #s-hero,#front #s-flip,#front #s-look{height:auto}#front .pin{position:relative;top:0}#front .under{display:none}#front .door{transform:none}#front #s-flip .pin{height:auto;padding:32px 0}#front .stack{width:92%;aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr}#front .stack img{position:static;clip-path:none}#front #side{display:none}#front #s-look .pin{height:auto;overflow-x:auto}#front .belt{flex-wrap:wrap;width:auto}}
 </style></head><body>
 <div class="bar">BAG!T BASICS • FREE DELIVERY IN IBADAN &amp; LAGOS ON ORDERS OVER ₦45,000</div>
 <header><button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
@@ -232,11 +249,17 @@ $('soon').insertAdjacentHTML('afterbegin',`<figure style="flex:0 0 62%;max-width
 $('soon').children[0].insertAdjacentHTML('afterend',`<figure style="flex:0 0 62%;max-width:260px;margin:0"><img src="${S.lcA}" alt="Leopard and Cream BAG!T tote" style="width:100%;display:block"><figcaption><b>Leopard &amp; Cream</b><br>Exclusive. Drop 2 teaser.</figcaption></figure>`);
 $('soon').querySelector('img[alt="Leopard and Black BAG!T tote"]').src=X.lb;
 [[X.ppb,'Two moods'],[X.mng,'Keep it minimal'],[X.mbc,'One bag, your way']].forEach(([src,t])=>$('storyPics').insertAdjacentHTML('beforeend',`<figure style="flex:0 0 70%;max-width:300px;margin:0"><img src="${src}" alt="BAG!T tote" style="width:100%;display:block;border-radius:14px"><figcaption>${t}</figcaption></figure>`));
-document.body.insertAdjacentHTML('beforeend',`<div id="front"><div class="fbar">BAG!T is coming in 2027</div><div class="fnav"><b>BAG!T</b><button id="ftheme">☾</button></div><div class="fh"><div class="fhalf three"><img src="images/img43.jpg" alt="BAG!T model"><img class="b" src="images/img44.jpg" alt="BAG!T model"><img class="c" src="images/img45.jpg" alt="Male model with BAG!T bags"></div><div class="fhalf"><img src="images/img46.jpg" alt="BAG!T model"><img class="b" src="images/img47.jpg" alt="BAG!T model"></div><div class="fw"><h1>Two Moods. One Bag.</h1><p>Big, roomy, reversible totes</p><button id="enter">Shop now</button></div></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="front"><div class="fbar">BAG!T is coming in 2027</div><div class="fnav"><b>BAG!T</b><span><button id="skip">Shop</button> <button id="ftheme">☾</button></span></div><section id="s-hero" data-p="pin"><div class="pin"><div class="under"><h2>Wear either side out.</h2><img src="images/img28.jpg" alt="Pink and blue BAG!T totes" ></div><div class="door l"><img src="images/img44.jpg" alt="Model holding a navy BAG!T tote" ></div><div class="door r"><img src="images/img47.jpg" alt="Model in dungarees with BAG!T totes" ></div><div class="title"><h1>Two Moods.<br>One Bag.</h1><p>Scroll to open</p></div></div></section><section id="s-flip" data-p="pin"><div class="pin"><div class="stack"><img src="images/img39.jpg" alt="BAG!T tote, pink side" style="--i:-1"><img src="images/img40.jpg" alt="BAG!T tote, blue side" style="--i:0"><img src="images/img37.jpg" alt="BAG!T tote, brown side" style="--i:1"><img src="images/img38.jpg" alt="BAG!T tote, yellow side" style="--i:2"><img src="images/img35.jpg" alt="BAG!T tote, black side" style="--i:3"><img src="images/img36.jpg" alt="BAG!T tote, cream side" style="--i:4"></div><h2 id="side">Pink side</h2></div></section><section id="s-look" data-p="pin"><div class="pin"><h2>Carry it your way</h2><div class="reel"><img src="images/img43.jpg" alt="Model carrying BAG!T totes" ><img src="images/img44.jpg" alt="Model carrying BAG!T totes" ><img src="images/img45.jpg" alt="Model carrying BAG!T totes" ><img src="images/img46.jpg" alt="Model carrying BAG!T totes" ><img src="images/img47.jpg" alt="Model carrying BAG!T totes" ></div></div></section><section id="s-wall" data-p><h2>Pick your mood</h2><div class="belt"><img src="images/img14.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img25.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img26.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img27.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img32.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img19.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img21.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img23.jpg" alt="BAG!T bag" loading="lazy"></div><div class="belt"><img src="images/img28.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img29.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img30.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img31.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img33.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img34.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img15.jpg" alt="BAG!T bag" loading="lazy"><img src="images/img16.jpg" alt="BAG!T bag" loading="lazy"></div></section><section id="s-close" data-p><div><h2>Up close</h2><p>46 × 38 × 15 cm, with room for a 16″ laptop. Short handles and a detachable crossbody strap.</p></div><figure><img src="images/img1.jpg" alt="Stitched lettering close-up" loading=lazy><figcaption>Stitched appliqué lettering</figcaption></figure><figure><img src="images/img3.jpg" alt="Magnetic snap close-up" loading=lazy><figcaption>Magnetic snap closure</figcaption></figure></section><section id="s-end" data-p><h2>BAG!T</h2><button id="enter">Shop the bags</button></section></div>`);
+(()=>{const f=$('front'),names=['Pink','Blue','Brown','Yellow','Black','Cream'],bg=['#d81b68','#2563EB','#5b3620','#8a6500','#18181B','#6b6255'];
+$('skip').onclick=()=>$('enter').click();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let t=0;const run=()=>{t=0;const h=f.clientHeight;f.querySelectorAll('[data-p]').forEach(s=>{const r=s.getBoundingClientRect();let p=s.dataset.p?(64-r.top)/(r.height-h+64):(h-r.top)/(h+r.height);p=Math.min(1,Math.max(0,p));s.style.setProperty('--p',p.toFixed(4));
+if(s.id=='s-flip'){const i=Math.round(p*5);$('side').textContent=names[i]+' side';s.firstElementChild.style.background=bg[i]}})};
+f.addEventListener('scroll',()=>{t=t||requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run()})();
 document.body.style.overflow='hidden';
 $('enter').onclick=()=>{$('front').remove();document.body.style.overflow='';scrollTo(0,0)};
 $('ftheme').onclick=()=>$('theme').onclick();
-const shots=[...document.querySelectorAll('.fhalf img')].map(i=>i.src);
+const shots=['images/img43.jpg','images/img44.jpg','images/img45.jpg','images/img46.jpg','images/img47.jpg'];
 [...shots,...shots].forEach((src,i)=>{const f=document.createElement('figure'),g=new Image();g.src=src;g.alt=i<shots.length?'Model carrying BAG!T totes':'';f.append(g);$('track').append(f)});
 document.documentElement.classList.add('js');
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{rootMargin:'0px 0px -40px'});
